@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="js/atodashinotare.js"></script>
+    <link rel="stylesheet" href="css/pokemon.css">
+    <title>pokemon</title>
+</head>
+
+<body>
+    <div class="logo">
+        <img src="./img/imgbin_d68e404dacbc9f5bdb37cb934109b90c.png" alt="">
+    </div>
+
+
+    <div class="character">
+        <div>
+            <img src="./img/zenigame.png" alt="ゼニガメ">
+            <div class="hp-bar">
+                <div id="zenigame-hp-bar" class="hp-fill"></div>
+            </div>
+            <p id="zenigame-hp" class="zenigame-hp">HP: 10</p>
+        </div>
+        <div>
+            <img src="./img/hitokage.png" alt="ヒトカゲ">
+            <div class="hp-bar">
+                <div id="hitokage-hp-bar" class="hp-fill"></div>
+            </div>
+            <p id="hitokage-hp" class="hitokage-hp">HP: 10</p>
+        </div>
+    </div>
+
+
+    <p class="atack">みかたのこうげき</p>
+    <button onclick="zenigameAttack(1)">みずでぽう（1pt）</button>
+    <button onclick="zenigameAttack(5)">みずしゅりけん（5pt）</button>
+    <button onclick="zenigameAttack(10)" onmouseover="alert('ハイドロポンプは80％の確率で失敗します！')">
+        >ハイドロポンプ（10pt）</button>
+
+
+    <p id="log"></p>
+
+    <script>
+        let zenigameHP = 10;
+        let hitokageHP = 10;
+
+        function updateHP() {
+            document.getElementById("zenigame-hp").textContent = `HP: ${zenigameHP}`;
+            document.getElementById("hitokage-hp").textContent = `HP: ${hitokageHP}`;
+            document.getElementById("zenigame-hp-bar").style.width = (zenigameHP * 10) + "%";
+            document.getElementById("hitokage-hp-bar").style.width = (hitokageHP * 10) + "%";
+        }
+
+
+        function zenigameAttack(damage) {
+            if (zenigameHP <= 0 || hitokageHP <= 0) return;
+            let log = "ゼニガメの攻撃→ ";
+
+
+            if (damage === 10 && Math.random() > 0.2) {
+                hitokageHP -= damage;
+                log += "ハイドロポンプ成功！";
+            } else if (damage === 10) {
+                log += "ハイドロポンプ失敗！";
+            } else {
+                hitokageHP -= damage;
+                log += `${damage}ダメージ！`;
+            }
+
+
+            if (hitokageHP <= 0) {
+                hitokageHP = 0;
+                updateHP();
+                document.getElementById("log").textContent = log + "\nヒトカゲはたおれた！ゼニガメの勝ち！";
+                return;
+            }
+
+
+            updateHP();
+            document.getElementById("log").textContent = log;
+            setTimeout(hitokageAttack, 1000);
+        }
+
+
+        function hitokageAttack() {
+            if (zenigameHP <= 0) return;
+            const moveSet = [
+                { name: "ひのこ", damage: 1 },
+                { name: "かえんほうしゃ", damage: 5 },
+                { name: "だいもんじ", damage: 10 }
+            ];
+            const move = moveSet[Math.floor(Math.random() * moveSet.length)];
+            let log = "ヒトカゲの攻撃→ ";
+
+
+            if (move.damage === 10 && Math.random() > 0.2) {
+                zenigameHP -= 10;
+                log += "だいもんじ成功！";
+            } else if (move.damage === 10) {
+                log += "だいもんじ失敗！";
+            } else {
+                zenigameHP -= move.damage;
+                log += `${move.name}で${move.damage}ダメージ！`;
+            }
+
+
+            if (zenigameHP <= 0) {
+                zenigameHP = 0;
+                updateHP();
+                document.getElementById("log").textContent += `\n${log}\nゼニガメはたおれた！ヒトカゲの勝ち！`;
+                return;
+            }
+
+
+            updateHP();
+            document.getElementById("log").textContent += `\n${log}`;
+        }
+
+
+        updateHP();
+
+    </script>
+
+</body>
+
+</html>
