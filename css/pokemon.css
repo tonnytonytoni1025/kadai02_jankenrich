@@ -1,0 +1,79 @@
+body {
+    background-image: url(../img/bgimg.jpg);
+    background-repeat: no-repeat;
+    /* 繰り返しなし */
+    background-size: 100%;
+    /* 実寸サイズで表示 */
+    background-position: center top;
+    /* 好きな場所に配置 */
+}
+
+.logo img {
+    width: 30%;    /* 幅を50%に（親要素に対して） */
+    height: auto;    /* 高さは自動調整して比率を保つ */
+    display: block;    /* ブロック要素にして中央揃えなどがしやすくなる */
+    margin: 10px auto;    /* 上下10px、左右中央 */
+}
+
+.character {
+    display: flex;
+}
+
+.character img {
+    display: flex;
+    width: 70%;
+    justify-content: center;
+    gap: 100px;
+}
+
+
+
+body {
+    text-align: center;
+    font-family: sans-serif;
+    background-color: #f2f2f2;
+}
+
+.character {
+    display: flex;
+    justify-content: center;
+    gap: 800px;
+    margin: 20px 0;
+}
+
+.character img {
+    width: 150%;
+}
+
+.hp-bar {
+    width: 300px;
+    height: 50px;
+    background-color: #ddd;
+    margin: 10px auto;
+    border: 1px solid #999;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.hp-fill {
+    height: 100%;
+    background-color: #4CAF50;
+    width: 100%;
+    transition: width 0.3s;
+}
+
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    font-size: 16px;
+}
+
+.hitokage-hp{
+    font-size: 50px;
+}
+.zenigame-hp{
+    font-size: 50px;
+}
+.atack{
+    font-size: 30px
+}
